@@ -15,8 +15,8 @@ android {
         applicationId = "com.kilon.agentvscreen"
         minSdk = 30
         targetSdk = 35
-        versionCode = (project.findProperty("avsVersionCode") as String?)?.toIntOrNull() ?: 100
-        versionName = "3.0"
+        versionCode = (project.findProperty("avsVersionCode") as String?)?.toIntOrNull() ?: 101
+        versionName = "2.0.4-beta8.1"
         ndk { abiFilters += listOf("arm64-v8a") }
         buildConfigField("String", "MUSE_RELAY_BASE", "\"" + (project.findProperty("museRelayBase") as String? ?: "https://relay.example.com") + "\"")
     }
