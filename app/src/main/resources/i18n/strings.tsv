@@ -1662,6 +1662,8 @@ setup_granted_automatically_once_is_ready	ui	（{0} 就绪后会自动补上）	
 setup_helps_agents_find_buttons_without	ui	帮 agent 找到图标、×、开关这类没有文字的按钮。	Helps agents find buttons without words (icons, ×, switches). 	文字のないボタン（アイコン、×、スイッチ）をエージェントが見つけやすくします。
 setup_in_set_agent_vscreen_to	ui	在“{0}”里把 Agent-VScreen 改成手动管理，允许自启动、关联启动和后台活动	In "{0}", set Agent-VScreen to manual management and allow auto-start, start by other apps and background activity	「{0}」で Agent-VScreen を手動管理にし、自動起動、他のアプリからの起動、バックグラウンド動作を許可してください
 setup_is_not_ready	ui	{0} 还没就绪：	{0} is not ready: 	{0}の準備ができていません：
+setup_microphone	ui	麦克风（录音）	Microphone (recording)	マイク（録音）
+setup_microphone_detail	ui	语音输入录音	Voice input recording	音声入力の録音
 setup_more_accurate_element_lists_and	ui	使元素列表和中文输入更准确；不开启也能使用（仅靠文字识别）	More accurate element lists and text input; works without it (text recognition only)	要素リストと文字入力がより正確になります。なくても動作します（文字認識のみ）
 setup_notifications	ui	通知	Notifications	通知
 setup_on_the_agent_s_element	ui	已开启：agent 的元素列表里会多出没有文字的图标、×、开关	On: the agent's element list includes icons, × and switches without words	オン：エージェントの要素リストに文字のないアイコン、×、スイッチが含まれます
@@ -1671,10 +1673,14 @@ setup_set_in_this_item_appears	ui	已在“{0}”中设置。仅当亮屏使用�
 setup_shizuku_or_sui_is_not	ui	没装 Shizuku（或 Sui）；手机有 root 也可以改用 Root	Shizuku (or Sui) is not installed; a rooted phone can use root instead	Shizuku（または Sui）がインストールされていません。root 化した端末では代わりに root を使えます
 setup_shizuku_permission	ui	Shizuku 授权	Shizuku permission	Shizuku の権限
 setup_skipped_turn_it_on_in	ui	已跳过，可在设置中随时开启	Skipped; turn it on in Settings any time	スキップしました。設定でいつでもオンにできます
+setup_storage	ui	储存	Storage	ストレージ
+setup_storage_detail	ui	文件图片读写，导入联系人索引与技能库	Read and write files and pictures; import the contact index and skills	ファイルと画像の読み書き、連絡先索引とスキルの取り込み
 setup_system_background_management	ui	系统后台管理	System background management	システムのバックグラウンド管理
 setup_tap_grant_shizuku_and_allow	ui	点“授权 Shizuku”并允许	Tap "Grant Shizuku" and allow	「Shizuku を許可」をタップして許可
 setup_the_screen_s_small_window	ui	副屏小窗（看进度、接管）	The screen's small window (progress, take over)	画面の小窓（進行状況、引き継ぎ）
 setup_watch_alerts_hand_back_reminders	ui	监视提醒、交还提醒	Watch alerts, hand-back reminders	監視の通知、返却のリマインダー
+setup_wireless_debugging	ui	无线调试	Wireless debugging	ワイヤレスデバッグ
+setup_wireless_debugging_detail	ui	开发者选项里开无线调试，备用特权通道；Shizuku 正常时可不开	Turn on wireless debugging in Developer options as a backup privilege channel; not needed while Shizuku works	開発者向けオプションでワイヤレスデバッグをオンにすると予備の特権チャネルになります。Shizuku が使える間は不要です
 shizuku_manager_after_changing_it_stop_and	ui	。改完在 Shizuku 里停止再重新启动它，再回来授权。	. After changing it, stop and start Shizuku again, then come back and grant.	。変更したら Shizuku で停止してから再起動し、戻って許可してください。
 shizuku_manager_shizuku_did_not_grant_if	ui	Shizuku 没有授权。点了拒绝的话，再点“授权 Shizuku”并允许。如果 Shizuku 弹的是“adb 权限受限”，是手机系统限制了 adb（Shizuku 本身在运行）：	Shizuku did not grant. If you tapped Deny, tap "Grant Shizuku" again and allow. If Shizuku said "adb permission limited", the phone's system limits adb (Shizuku itself is running): 	Shizuku が許可しませんでした。拒否をタップした場合は、もう一度「Shizuku を許可」をタップして許可してください。Shizuku に「adb 権限が制限されています」と表示された場合は、端末のシステムが adb を制限しています（Shizuku 自体は実行中です）：
 shizuku_manager_shizuku_is_not_running_after	ui	Shizuku 没在运行：手机重启后要在 Shizuku 里重新启动它。已经在运行的话，确认它和本应用在同一个用户或工作资料里。	Shizuku is not running: after a phone restart it must be started again in Shizuku. If it is running, check that it is in the same Android user or work profile as this app.	Shizuku が実行されていません。端末の再起動後は Shizuku で再度起動する必要があります。実行中の場合は、このアプリと同じ Android ユーザーまたは仕事用プロファイルにあるか確認してください。

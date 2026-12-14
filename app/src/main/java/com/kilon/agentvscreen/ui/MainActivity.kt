@@ -32,7 +32,7 @@ class MainActivity : ComponentActivity(), AppHost {
         const val EXTRA_PAGE = "page"
 
         /** 1.4.0-beta11: the tab a page name opens (notifications open HOME, RECORDS, CONNECT …). */
-        fun tabOf(name: String?): Int = when (name?.uppercase()) { "RECORDS" -> TAB_RECORDS; "CONNECT" -> TAB_CONNECT; "SETTINGS" -> 3; else -> 0 }
+        fun tabOf(name: String?): Int = when (name?.uppercase()) { "RECORDS" -> TAB_RECORDS; "CONNECT" -> TAB_CONNECT; "SETTINGS" -> 3; "HOME", "NOW" -> 0; else -> 4 }
 
         /**
          * A page asked for while the app is already open (it is singleTask: a notification tap reaches onNewIntent,

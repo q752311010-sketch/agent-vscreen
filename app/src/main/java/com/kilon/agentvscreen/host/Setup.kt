@@ -52,6 +52,10 @@ object Setup {
                 Privileged.isReady() -> tr(S.setup_automatic_setup_failed) + pw.problems().joinToString(tr(S.automation_list_sep)) + tr(S.setup_please_do_it_by_hand) + VScreenPower.manualSteps()
                 else -> pw.problems().joinToString(tr(S.automation_list_sep)) + tr(S.setup_granted_automatically_once_is_ready, Privileged.name())
             }),
+            // M2 one-stop wizard: the Muse-tunnel rows (storage / microphone / wireless debugging) join the same list.
+            Item("storage", tr(S.setup_storage), storageOk(ctx), tr(S.setup_storage_detail)),
+            Item("microphone", tr(S.setup_microphone), ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED, tr(S.setup_microphone_detail)),
+            Item("wireless_debug", tr(S.setup_wireless_debugging), wirelessDebugOn(ctx), tr(S.setup_wireless_debugging_detail)),
         ) + vendorItem(ctx) + detectorItem(ctx)
     }
 
@@ -83,6 +87,13 @@ object Setup {
             else tr(S.setup_in_set_agent_vscreen_to, page)))
     }
 
+    private fun storageOk(ctx: Context): Boolean =
+        if (Build.VERSION.SDK_INT >= 30) android.os.Environment.isExternalStorageManager()
+        else ctx.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+
+    private fun wirelessDebugOn(ctx: Context): Boolean =
+        runCatching { Settings.Global.getInt(ctx.contentResolver, "adb_wifi_enabled", 0) == 1 }.getOrDefault(false)
+
     /** Grant everything Shizuku can grant. Returns one line per step. */
     fun grantAll(ctx: Context): List<String> {
         if (!Privileged.isReady()) return listOf(tr(S.setup_is_not_ready, Privileged.name()) + Privileged.notReadyHint())
@@ -98,6 +109,9 @@ object Setup {
             step(tr(S.setup_notifications), arrayOf("pm", "grant", pkg, Manifest.permission.POST_NOTIFICATIONS))
         if (VScreenAccessibilityService.getInstance() == null) out += Heal.accessibility(ctx).let { (ok, m) -> (if (ok) "✓ " else "✗ ") + m }
         if (!VScreenPower.check(ctx).ok) out += Heal.power(ctx).let { (ok, m) -> (if (ok) "✓ " else "✗ ") + tr(S.setup_background_exemption, m) }
+        if (ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
+            step(tr(S.setup_microphone), arrayOf("pm", "grant", pkg, Manifest.permission.RECORD_AUDIO))
+        if (!storageOk(ctx)) step(tr(S.setup_storage), arrayOf("cmd", "appops", "set", "--uid", pkg, "MANAGE_EXTERNAL_STORAGE", "allow"))
         if (out.isEmpty()) out += tr(S.setup_all_set)
         AppLogger.info("Setup", out.joinToString(" | "))
         return out

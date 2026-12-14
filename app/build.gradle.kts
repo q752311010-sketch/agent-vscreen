@@ -15,9 +15,10 @@ android {
         applicationId = "com.kilon.agentvscreen"
         minSdk = 30
         targetSdk = 35
-        versionCode = (project.findProperty("avsVersionCode") as String?)?.toIntOrNull() ?: 92
-        versionName = "2.0.4-beta6"
+        versionCode = (project.findProperty("avsVersionCode") as String?)?.toIntOrNull() ?: 100
+        versionName = "3.0"
         ndk { abiFilters += listOf("arm64-v8a") }
+        buildConfigField("String", "MUSE_RELAY_BASE", "\"" + (project.findProperty("museRelayBase") as String? ?: "https://relay.example.com") + "\"")
     }
     // Unsigned CI builds do not even read local keystore settings. Local release builds keep existing behavior.
     val ksProps = Properties().apply {

@@ -21,6 +21,10 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
     <!-- 2.0.0-beta6 (6.1 L4): framework BiometricPrompt (BIOMETRIC_STRONG | DEVICE_CREDENTIAL) on StrongConfirmActivity. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.FLASHLIGHT" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- M2 permission center: storage row of the one-stop wizard (index/skill import, file access). -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
 
     <queries>
         <intent>
@@ -34,6 +38,12 @@
         <package android:name="frb.axeron.manager" />
         <package android:name="moe.shizuku.privileged.api.nightzuku" />
         <package android:name="io.github.the0x01.shevery" />
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
         <package android:name="com.nightzuku.manager" />
     </queries>
 
@@ -49,16 +59,13 @@
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:usesCleartextTraffic="true">
 
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
             android:launchMode="singleTask">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
             <!-- 2.0.2-beta2: a shared pack of routines and notes (KeptPack) opens the import preview; nothing is written before the user confirms. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -191,5 +198,35 @@
             android:exported="true"
             android:multiprocess="false"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <!-- M1: Muse tunnel user-input layer (chat / local commands / skills) inside the base app. -->
+        <!-- 2026-12-14 UI: chat is the entry every time; the original
+             Agent-VScreen interface lives in the chat left drawer. -->
+        <activity
+            android:name="com.jj.musechat.ChatActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.jj.musechat.ChatSettingsActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
+        <activity
+            android:name="com.jj.musechat.ImportActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
+        <service
+            android:name="com.jj.musechat.NotifyService"
+            android:exported="false" />
     </application>
 </manifest>

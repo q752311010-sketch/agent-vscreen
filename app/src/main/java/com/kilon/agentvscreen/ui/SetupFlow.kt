@@ -49,7 +49,7 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
  * skipped; the full list stays below so nothing is hidden. Finished steps drop out by themselves (polled every 2 s).
  */
 
-private val OPTIONAL = setOf("accessibility", "vendor_bg", "detector")
+private val OPTIONAL = setOf("accessibility", "vendor_bg", "detector", "storage", "microphone", "wireless_debug")
 
 @Composable
 fun SetupFlowPage() {
@@ -122,7 +122,7 @@ fun SetupFlowPage() {
                             val opened = Liveness.openBackgroundSettings(ctx)
                             host.say(tr(S.setup_flow_opened, opened)); app.liveProblem = Liveness.problem(); Unit
                         }
-                        ready && step.key != "accessibility" -> (if (busy) tr(S.setup_flow_setting_up) else tr(S.setup_flow_turn_it_on)) to {
+                        ready && step.key != "accessibility" && step.key != "wireless_debug" -> (if (busy) tr(S.setup_flow_setting_up) else tr(S.setup_flow_turn_it_on)) to {
                             busy = true
                             scope.launch { log = withContext(Dispatchers.IO) { Setup.grantAll(ctx) }; busy = false; Overlay.refresh(); refresh() }; Unit
                         }
@@ -132,6 +132,9 @@ fun SetupFlowPage() {
                                 "accessibility" -> Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
                                 "notifications" -> Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
                                 "battery" -> Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${ctx.packageName}"))
+                                "storage" -> Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${ctx.packageName}"))
+                                "microphone" -> Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))
+                                "wireless_debug" -> Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
                                 else -> Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))
                             })
                         }

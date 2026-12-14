@@ -1,0 +1,650 @@
+[
+ {
+  "id": "i01",
+  "cat": "通讯",
+  "example": "给媳妇发微信说我晚点回",
+  "route": "本地指令",
+  "confirm": "发送确认",
+  "status": "已支持"
+ },
+ {
+  "id": "i02",
+  "cat": "通讯",
+  "example": "给媳妇发随机表情",
+  "route": "技能+副屏act",
+  "confirm": "发送确认",
+  "status": "已支持"
+ },
+ {
+  "id": "i03",
+  "cat": "通讯",
+  "example": "给大儿子打视频电话",
+  "route": "本地指令主屏",
+  "confirm": "通话确认",
+  "status": "已支持"
+ },
+ {
+  "id": "i04",
+  "cat": "通讯",
+  "example": "给媳妇打语音电话",
+  "route": "本地指令主屏",
+  "confirm": "通话确认",
+  "status": "已支持"
+ },
+ {
+  "id": "i05",
+  "cat": "通讯",
+  "example": "给媳妇发红包20元",
+  "route": "本地指令主屏",
+  "confirm": "支付确认密码自输",
+  "status": "已支持"
+ },
+ {
+  "id": "i06",
+  "cat": "通讯",
+  "example": "拨打10086",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i07",
+  "cat": "通讯",
+  "example": "总结今天群里聊了什么",
+  "route": "副屏act+云端",
+  "confirm": "否",
+  "status": "M3"
+ },
+ {
+  "id": "i08",
+  "cat": "通讯",
+  "example": "看看媳妇最后一条消息",
+  "route": "副屏act",
+  "confirm": "否",
+  "status": "M1"
+ },
+ {
+  "id": "i09",
+  "cat": "通讯",
+  "example": "回媳妇就说好的",
+  "route": "技能+副屏act",
+  "confirm": "发送确认",
+  "status": "M1"
+ },
+ {
+  "id": "i10",
+  "cat": "通讯",
+  "example": "发短信给X说晚点到",
+  "route": "本地指令Intent",
+  "confirm": "发送确认",
+  "status": "M1"
+ },
+ {
+  "id": "i11",
+  "cat": "通讯",
+  "example": "读一下未读短信",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "M1"
+ },
+ {
+  "id": "i12",
+  "cat": "通讯",
+  "example": "刚才的验证码是什么",
+  "route": "本地指令",
+  "confirm": "否(只读本机)",
+  "status": "M2"
+ },
+ {
+  "id": "i13",
+  "cat": "应用",
+  "example": "打开抖音",
+  "route": "副屏act",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i14",
+  "cat": "应用",
+  "example": "帮我打开计算器",
+  "route": "副屏act",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i15",
+  "cat": "应用",
+  "example": "关闭抖音",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i16",
+  "cat": "应用",
+  "example": "打开抖音并点赞",
+  "route": "本地多步",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i17",
+  "cat": "应用",
+  "example": "搜索哪吒",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i18",
+  "cat": "应用",
+  "example": "点收藏/点关注/点评论",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i19",
+  "cat": "应用",
+  "example": "下一条视频",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i20",
+  "cat": "应用",
+  "example": "在美团再点上次那家",
+  "route": "副屏act+技能",
+  "confirm": "下单付款确认",
+  "status": "M3"
+ },
+ {
+  "id": "i21",
+  "cat": "应用",
+  "example": "查快递到哪了",
+  "route": "副屏act+技能",
+  "confirm": "否",
+  "status": "M1"
+ },
+ {
+  "id": "i22",
+  "cat": "应用",
+  "example": "打开支付宝看余额",
+  "route": "副屏act",
+  "confirm": "查看确认",
+  "status": "M2"
+ },
+ {
+  "id": "i23",
+  "cat": "系统",
+  "example": "截屏",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i24",
+  "cat": "系统",
+  "example": "锁屏/亮屏",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i25",
+  "cat": "系统",
+  "example": "打开手电筒",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i26",
+  "cat": "系统",
+  "example": "声音大一点/静音",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i27",
+  "cat": "系统",
+  "example": "亮度调高",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i28",
+  "cat": "系统",
+  "example": "关掉WiFi/打开蓝牙",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i29",
+  "cat": "系统",
+  "example": "回主页/返回/最近任务",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i30",
+  "cat": "系统",
+  "example": "打开勿扰明早7点关",
+  "route": "本地指令+定时",
+  "confirm": "否",
+  "status": "M3"
+ },
+ {
+  "id": "i31",
+  "cat": "系统",
+  "example": "飞行模式打开",
+  "route": "本地指令",
+  "confirm": "确认(断网)",
+  "status": "M1"
+ },
+ {
+  "id": "i32",
+  "cat": "系统",
+  "example": "清理后台",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "M1"
+ },
+ {
+  "id": "i33",
+  "cat": "系统",
+  "example": "电量多少/存储还剩多少",
+  "route": "本地问答",
+  "confirm": "否",
+  "status": "已支持/存储M1"
+ },
+ {
+  "id": "i34",
+  "cat": "系统",
+  "example": "连上车载蓝牙",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "M2"
+ },
+ {
+  "id": "i35",
+  "cat": "媒体",
+  "example": "放歌/播放音乐",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i36",
+  "cat": "媒体",
+  "example": "暂停/下一首/上一首",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i37",
+  "cat": "媒体",
+  "example": "播放周杰伦的歌",
+  "route": "副屏act",
+  "confirm": "否",
+  "status": "M1"
+ },
+ {
+  "id": "i38",
+  "cat": "媒体",
+  "example": "打开抖音播放",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i39",
+  "cat": "媒体",
+  "example": "音量调到一半",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "M1"
+ },
+ {
+  "id": "i40",
+  "cat": "信息",
+  "example": "今天天气怎么样",
+  "route": "本地问答",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i41",
+  "cat": "信息",
+  "example": "明天会下雨吗",
+  "route": "本地问答",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i42",
+  "cat": "信息",
+  "example": "现在几点/今天几号",
+  "route": "本地问答",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i43",
+  "cat": "信息",
+  "example": "80的20%是多少",
+  "route": "本地计算",
+  "confirm": "否",
+  "status": "M1"
+ },
+ {
+  "id": "i44",
+  "cat": "信息",
+  "example": "查一下这个词什么意思",
+  "route": "云端",
+  "confirm": "否",
+  "status": "已支持转云端"
+ },
+ {
+  "id": "i45",
+  "cat": "信息",
+  "example": "今天有什么热点新闻",
+  "route": "云端",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i46",
+  "cat": "信息",
+  "example": "附近有什么好吃的",
+  "route": "云端+定位",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i47",
+  "cat": "信息",
+  "example": "这家店还开着吗",
+  "route": "云端",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i48",
+  "cat": "信息",
+  "example": "帮我翻译这句话",
+  "route": "云端/Qwen",
+  "confirm": "否",
+  "status": "M5"
+ },
+ {
+  "id": "i49",
+  "cat": "信息",
+  "example": "查股价/汇率",
+  "route": "云端",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i50",
+  "cat": "日程",
+  "example": "明早7点叫我起床",
+  "route": "本地闹钟",
+  "confirm": "否",
+  "status": "M1"
+ },
+ {
+  "id": "i51",
+  "cat": "日程",
+  "example": "10分钟后提醒我",
+  "route": "本地定时",
+  "confirm": "否",
+  "status": "M3"
+ },
+ {
+  "id": "i52",
+  "cat": "日程",
+  "example": "每天8点帮我签到",
+  "route": "定时+技能",
+  "confirm": "否",
+  "status": "M3"
+ },
+ {
+  "id": "i53",
+  "cat": "日程",
+  "example": "今天有什么安排",
+  "route": "本地日历",
+  "confirm": "否",
+  "status": "M2"
+ },
+ {
+  "id": "i54",
+  "cat": "日程",
+  "example": "把明天的会改到4点",
+  "route": "本地日历",
+  "confirm": "确认",
+  "status": "M2"
+ },
+ {
+  "id": "i55",
+  "cat": "日程",
+  "example": "倒计时10分钟",
+  "route": "本地定时",
+  "confirm": "否",
+  "status": "M1"
+ },
+ {
+  "id": "i56",
+  "cat": "文件",
+  "example": "把截图发给媳妇",
+  "route": "本地+微信",
+  "confirm": "发送确认",
+  "status": "M1"
+ },
+ {
+  "id": "i57",
+  "cat": "文件",
+  "example": "截图加索引",
+  "route": "本地指令",
+  "confirm": "确认",
+  "status": "已支持"
+ },
+ {
+  "id": "i58",
+  "cat": "文件",
+  "example": "复制这段文字",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i59",
+  "cat": "文件",
+  "example": "打开这个网址",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i60",
+  "cat": "文件",
+  "example": "把收据照片合成PDF",
+  "route": "云端",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i61",
+  "cat": "文件",
+  "example": "转写这段录音",
+  "route": "云端",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i62",
+  "cat": "文件",
+  "example": "上个月钱花哪了画个图",
+  "route": "云端",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i63",
+  "cat": "出行",
+  "example": "导航回家",
+  "route": "本地Intent",
+  "confirm": "否",
+  "status": "M1"
+ },
+ {
+  "id": "i64",
+  "cat": "出行",
+  "example": "打车去医科大",
+  "route": "副屏act",
+  "confirm": "下单付款确认",
+  "status": "M3"
+ },
+ {
+  "id": "i65",
+  "cat": "出行",
+  "example": "查明天去太原的火车",
+  "route": "云端",
+  "confirm": "购票付款确认",
+  "status": "M4"
+ },
+ {
+  "id": "i66",
+  "cat": "购物",
+  "example": "这件降价50通知我",
+  "route": "盯守keep",
+  "confirm": "否",
+  "status": "M3"
+ },
+ {
+  "id": "i67",
+  "cat": "购物",
+  "example": "在淘宝搜数据线比价",
+  "route": "副屏act+云端",
+  "confirm": "下单付款确认",
+  "status": "M3"
+ },
+ {
+  "id": "i68",
+  "cat": "购物",
+  "example": "点外卖老样子",
+  "route": "技能+副屏act",
+  "confirm": "下单付款确认",
+  "status": "M3"
+ },
+ {
+  "id": "i69",
+  "cat": "签到",
+  "example": "帮我把几个应用签到",
+  "route": "技能+定时",
+  "confirm": "否",
+  "status": "M3"
+ },
+ {
+  "id": "i70",
+  "cat": "签到",
+  "example": "记住签到就是打开抖音然后点签到",
+  "route": "示教技能",
+  "confirm": "保存确认",
+  "status": "已支持"
+ },
+ {
+  "id": "i71",
+  "cat": "游戏",
+  "example": "帮我刷日常任务",
+  "route": "技能+副屏act",
+  "confirm": "风控提醒",
+  "status": "M3"
+ },
+ {
+  "id": "i72",
+  "cat": "游戏",
+  "example": "代练重复关卡",
+  "route": "技能+副屏act",
+  "confirm": "风控提醒",
+  "status": "M3"
+ },
+ {
+  "id": "i73",
+  "cat": "家居",
+  "example": "打开客厅灯",
+  "route": "米家/云端",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i74",
+  "cat": "家居",
+  "example": "空调调到26度",
+  "route": "米家/云端",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i75",
+  "cat": "家居",
+  "example": "我要睡了关全部灯",
+  "route": "场景技能",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i76",
+  "cat": "家居",
+  "example": "启动扫地机器人",
+  "route": "米家/云端",
+  "confirm": "否",
+  "status": "M4"
+ },
+ {
+  "id": "i77",
+  "cat": "学习",
+  "example": "我的技能",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ },
+ {
+  "id": "i78",
+  "cat": "学习",
+  "example": "记住X就是第一步然后第二步",
+  "route": "示教技能",
+  "confirm": "保存确认",
+  "status": "已支持"
+ },
+ {
+  "id": "i79",
+  "cat": "学习",
+  "example": "不对X应该是Y",
+  "route": "纠正学习",
+  "confirm": "保存确认",
+  "status": "已支持"
+ },
+ {
+  "id": "i80",
+  "cat": "学习",
+  "example": "删除技能签到",
+  "route": "本地指令",
+  "confirm": "确认",
+  "status": "已支持"
+ },
+ {
+  "id": "i81",
+  "cat": "学习",
+  "example": "停用/启用技能X",
+  "route": "本地指令",
+  "confirm": "否",
+  "status": "已支持"
+ }
+]
