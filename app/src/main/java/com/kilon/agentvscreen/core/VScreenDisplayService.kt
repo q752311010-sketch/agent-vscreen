@@ -378,6 +378,82 @@ class VScreenDisplayService : Binder {
         private fun sh(vararg cmd: String): String = runDirectProcess(arrayOf(*cmd), 4_000L)
     }
 
+    /** End this helper process: screens released, every app's sound and every held app given back. */
+    private fun endService(): Nothing {
+        ownerHandle?.stop(); ownerHandle = null
+        reaperHandle?.stop(); reaperHandle = null
+        fingerHandle?.stop(); fingerHandle = null
+        sound.stopWatch()
+        runCatching { gate.stop() }
+        synchronized(displays) { displays.values.forEach { runCatching { it.release() } }; displays.clear() }
+        sound.giveAll() // no app is left silent
+        ownedUser.takeIf { it >= 0 }?.let { u -> runCatching { owner.drop(u) } }
+        System.exit(0)
+        throw IllegalStateException("exit returned")
+    }
+
+    /**
+     * 2.0.4 (rainbow: on demand, keep the helper guarding the port): the app's on-demand service went to sleep. Before,
+     * this process ended too ([endService]) and its Gate with it, so while the app slept only the CLI's wake broadcast
+     * could bring it back; any other local client met a refused connection. Now only what costs something goes: the
+     * screens (parking included), apps held frozen, muted sound. The Gate keeps the port and wakes the app on the next
+     * request. Off, uninstall, update and a newer helper still end the process.
+     */
+    private fun sleepKeepingGate(): Int {
+        val n = synchronized(displays) { displays.keys.toList().also { ids -> ids.forEach { runCatching { releaseLocked(it) } } }.size }
+        runCatching { gate.unhold() }
+        sound.giveAll()
+        return n
+    }
+
+    // 2.0.4 (issue #124): one helper per Android user, see [HelperOwner].
+    private val owner by lazy { HelperOwner() }
+    @Volatile private var ownedUser = -1
+    @Volatile private var ownerHandle: LoopWatchdog.Handle? = null
+    /** False in unit tests and anything else that is not a real helper process: no record, no watch, no exit. */
+    private val isHelperProcess: Boolean by lazy { HelperOwner.isHelper(HelperOwner.cmdline(android.os.Process.myPid())) }
+
+    /**
+     * Before the Gate binds [port] for [user]: claim the user, and if an older helper of this app still listens on the
+     * port, let it go first (a replaced one ends itself; one left by a build without the record is ended), waiting at
+     * most [HANDOVER_MS]. A helper of another user keeps its port; the Gate then moves on as before.
+     */
+    private fun takeOverPort(user: Int, port: Int) {
+        if (!isHelperProcess) return
+        // Who holds the port is judged before claiming: the claim overwrites the replaced helper's record.
+        val holder = if (gate.boundPort == port) null else HelperOwner.helperOnPort(port)
+        val verdict = holder?.let { owner.verdict(it, user) }
+        if (owner.claim(user)) ownedUser = user
+        startOwnerWatch()
+        if (holder == null) return
+        when (verdict) {
+            null, HelperOwner.Verdict.MINE, HelperOwner.Verdict.OTHER_USER -> return
+            HelperOwner.Verdict.WAIT_REPLACED -> System.err.println("vscreen-service: port $port held by replaced helper $holder, waiting")
+            HelperOwner.Verdict.END_LEFTOVER -> {
+                System.err.println("vscreen-service: port $port held by leftover helper $holder, ending it")
+                runCatching { android.os.Process.killProcess(holder) }
+            }
+        }
+        val until = SystemClock.elapsedRealtime() + HANDOVER_MS
+        while (SystemClock.elapsedRealtime() < until && HelperOwner.helperOnPort(port) == holder) Thread.sleep(200)
+    }
+
+    private fun startOwnerWatch() {
+        if (ownerHandle?.alive == true) return
+        ownerHandle = LoopWatchdog.process.startLoop("vscreen-owner", critical = false) { ctx ->
+            while (ctx.active) {
+                Thread.sleep(OWNER_CHECK_MS)
+                ctx.beat()
+                val u = ownedUser
+                val replaced = try { u >= 0 && owner.replaced(u) } catch (t: Throwable) { false }
+                if (replaced) {
+                    System.err.println("vscreen-service: a newer helper took over user $u, ending")
+                    endService()
+                }
+            }
+        }
+    }
+
     override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
         if (code == DESTROY_CODE) {
             val caller = callingUidFn()
@@ -385,13 +461,7 @@ class VScreenDisplayService : Binder {
                 System.err.println("vscreen-service: DESTROY refused for unauthorized uid=$caller")
                 throw SecurityException("unauthorized uid=$caller")
             }
-            reaperHandle?.stop(); reaperHandle = null
-            fingerHandle?.stop(); fingerHandle = null
-            sound.stopWatch()
-            runCatching { gate.stop() }
-            synchronized(displays) { displays.values.forEach { runCatching { it.release() } }; displays.clear() }
-            sound.giveAll() // uninstall, update, Shizuku stopping the service: no app is left silent
-            System.exit(0)
+            endService() // uninstall, update, Shizuku stopping the service
             return true
         }
         // Every call code up to LAST_CALL: a range that stopped short of a newer code made the service refuse it (FENCE did).
@@ -682,6 +752,8 @@ class VScreenDisplayService : Binder {
                                 System.err.println("vscreen-service: GATE start refused for pkg=$pkg proc=$processName")
                                 throw SecurityException("GATE start restricted to own package")
                             }
+                            runCatching { takeOverPort(caller / 100_000, wantPort) }
+                                .onFailure { System.err.println("vscreen-service: port takeover: ${it.javaClass.simpleName}: ${it.message}") }
                             val bound = gate.start(wantPort, internalPort, pkg, processName, sdk)
                             out.writeInt(0)
                             out.writeInt(bound)
@@ -735,6 +807,7 @@ class VScreenDisplayService : Binder {
                     val woke = wakeDisplay(data.readInt())
                     out.writeInt(0); out.writeInt(if (woke) 1 else 0)
                 }
+                SLEEP -> { val n = sleepKeepingGate(); out.writeInt(0); out.writeInt(n) }
                 KEEP_DISPLAY_AWAKE -> {
                     val kept = keepDisplayAwake(data.readInt())
                     out.writeInt(0); out.writeInt(if (kept) 1 else 0)
@@ -1698,6 +1771,11 @@ class VScreenDisplayService : Binder {
         const val WAKE_DISPLAY = FIRST_CALL_TRANSACTION + 29
         /** Protocol 24: in displayId; out status, per-display userActivity heartbeat issued (0/1). */
         const val KEEP_DISPLAY_AWAKE = FIRST_CALL_TRANSACTION + 30
+        /**
+         * Protocol 25: on-demand sleep. Out status, screens released. Screens, held apps and muted sound are given
+         * back; the process and its Gate stay, so any local request still wakes the app ([sleepKeepingGate]).
+         */
+        const val SLEEP = FIRST_CALL_TRANSACTION + 31
         private const val WAKE_REASON_APPLICATION = 2 // PowerManager.WAKE_REASON_APPLICATION (@hide).
         private const val USER_ACTIVITY_EVENT_OTHER = 0 // PowerManager.USER_ACTIVITY_EVENT_OTHER (@hide).
         /** The rule of [mayInject]: never the main screen; a display this service created, or one the app owns. */
@@ -1730,9 +1808,13 @@ class VScreenDisplayService : Binder {
             }.getOrDefault(false)
         }
         /** The newest call code; onTransact serves CREATE..LAST_CALL. A new code moves this. */
-        const val LAST_CALL = KEEP_DISPLAY_AWAKE
+        const val LAST_CALL = SLEEP
         /** Apps the service silenced, so a service that was killed gives them back on its next start. Shell-owned. */
         const val FILE = "/data/local/tmp/agent-vscreen-muted.json"
+        /** How long a new helper waits for an old one to leave the port before its Gate moves on. */
+        const val HANDOVER_MS = 6_000L
+        /** How often a helper checks it has not been replaced. */
+        const val OWNER_CHECK_MS = 2_000L
         /** "allow" / "ignore" / "default" … as `appops get` says it, or null when it cannot be read. */
         /** The package's own PLAY_AUDIO record ("default" when it has none); null when the output says nothing. */
         fun parsePlayAudio(out: String): String? =
@@ -1746,7 +1828,7 @@ class VScreenDisplayService : Binder {
         /** A display nobody touched for this long (app gone) is released. */
         const val ORPHAN_MS = 20 * 60_000L
         /** Bump when the protocol changes, so Shizuku restarts an old service process. */
-        const val PROTOCOL = 24
+        const val PROTOCOL = 25
         /** Shizuku's reserved "destroy user service" transaction. */
         const val DESTROY_CODE = 16777115
         private const val SHELL_PKG = "com.android.shell"
