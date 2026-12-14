@@ -34,9 +34,10 @@ final class QwenIntent {
     private QwenIntent() { }
 
     static final String MODEL_NAME = "Qwen3-1.7B-Q4_K_M.gguf";
-    static final String MODEL_URL =
-            "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/"
-                    + MODEL_NAME;
+    static final String[] MODEL_URLS = {
+            "https://hf-mirror.com/unsloth/Qwen3-1.7B-GGUF/resolve/main/" + MODEL_NAME,
+            "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/" + MODEL_NAME
+    };
     static final long MODEL_SIZE = 1107409472L;
     static final String MODEL_SHA256 =
             "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897";
@@ -215,32 +216,32 @@ final class QwenIntent {
                 return "存储空间不足，需要约 "
                         + ((MODEL_SIZE - have) / 1024 / 1024 + 200) + "MB";
             if (have < MODEL_SIZE) {
-                HttpURLConnection c = (HttpURLConnection)
-                        new URL(MODEL_URL).openConnection();
-                c.setConnectTimeout(30000);
-                c.setReadTimeout(60000);
-                if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
-                int code = c.getResponseCode();
-                if (code != 200 && code != 206) return "下载失败 http " + code;
-                if (code == 200 && have > 0) have = 0;
-                InputStream is = c.getInputStream();
-                OutputStream os = new FileOutputStream(f, have > 0);
-                byte[] buf = new byte[65536];
-                long done = have, last = 0;
-                int n;
-                while ((n = is.read(buf)) > 0) {
-                    os.write(buf, 0, n);
-                    done += n;
-                    if (p != null && done - last > 8L * 1024 * 1024) {
-                        last = done;
-                        p.on(done, MODEL_SIZE, null);
-                    }
+                String lastErr = "";
+                boolean complete = false;
+                for (String url : MODEL_URLS) {
+                    try {
+                        have = f.isFile() ? f.length() : 0;
+                        if (have >= MODEL_SIZE) { complete = true; break; }
+                        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                        c.setConnectTimeout(30000); c.setReadTimeout(60000);
+                        c.setRequestProperty("User-Agent", "Mozilla/5.0");
+                        if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
+                        int code = c.getResponseCode();
+                        if (code != 200 && code != 206) { lastErr = "http " + code; continue; }
+                        if (code == 200 && have > 0) have = 0;
+                        InputStream is = c.getInputStream();
+                        OutputStream os = new FileOutputStream(f, have > 0);
+                        byte[] buf = new byte[65536]; long done = have, last = 0; int n;
+                        while ((n = is.read(buf)) > 0) {
+                            os.write(buf, 0, n); done += n;
+                            if (p != null && done - last > 8L * 1024 * 1024) { last = done; p.on(done, MODEL_SIZE, null); }
+                        }
+                        os.close(); is.close();
+                        if (done == MODEL_SIZE) { complete = true; break; }
+                        lastErr = "done " + (done * 100 / MODEL_SIZE) + "%";
+                    } catch (Exception e) { lastErr = String.valueOf(e.getMessage()); }
                 }
-                os.close();
-                is.close();
-                if (done != MODEL_SIZE)
-                    return "下载未完成 " + (done * 100 / MODEL_SIZE)
-                            + "%，再点一次续传";
+                if (!complete) return "download interrupted (" + lastErr + "), retry resumes from mirror";
             }
             if (p != null) p.on(MODEL_SIZE, MODEL_SIZE, "校验中");
             String sha = sha256(f);

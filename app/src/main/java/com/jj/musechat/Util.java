@@ -9,7 +9,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 // Shared helpers (dedupe: HTTP + stream reading were copied in
-// ChatActivity / NotifyService / ChatSettingsActivity).
+// ChatActivity / NotifyService / DrawerSettings).
 final class Util {
     private Util() { }
 
