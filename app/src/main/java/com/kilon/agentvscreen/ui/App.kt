@@ -450,8 +450,7 @@ private fun MainTabs(pager: androidx.compose.foundation.pager.PagerState, top: B
         Triple(tr(S.app_connect), androidx.compose.material.icons.Icons.Outlined.AddLink, TAB_CONNECT),
         Triple(tr(S.app_records), MiuixIcons.Recent, TAB_RECORDS),
         Triple(tr(S.app_settings), MiuixIcons.Settings, 3),
-        Triple(com.kilon.agentvscreen.trPair("指令", "Chat"), MiuixIcons.Home, 4),
-    )
+           )
     Scaffold(
         bottomBar = {
             FloatingNavigationBar(
@@ -495,8 +494,7 @@ private fun MainTabs(pager: androidx.compose.foundation.pager.PagerState, top: B
                         0 -> OverviewTab(bottom)
                         TAB_CONNECT -> ConnectPage(tab = true, bottom = bottom)
                         TAB_RECORDS -> RecordsTab(bottom)
-                        4 -> ChatTab(bottom)
-                        else -> SettingsTab(bottom)
+                                               else -> SettingsTab(bottom)
                     }
                 }
             }
@@ -745,33 +743,5 @@ fun Group(title: String? = null, padded: Boolean = false, content: @Composable C
         insideMargin = if (padded) PaddingValues(16.dp) else PaddingValues(0.dp),
     ) {
         if (padded) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { content() } else content()
-    }
-}
-
-/** M1: user-input entry — chat, local commands, skills (com.jj.musechat) inside the base app. */
-@Composable
-private fun ChatTab(bottom: androidx.compose.ui.unit.Dp) {
-    val ctx = androidx.compose.ui.platform.LocalContext.current
-    Column(
-        Modifier.fillMaxSize().padding(horizontal = 20.dp).padding(top = 72.dp, bottom = bottom),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        Text(com.kilon.agentvscreen.trPair("指令输入", "Command input"), fontSize = 26.sp, fontWeight = FontWeight.Bold)
-        Text(
-            com.kilon.agentvscreen.trPair(
-                "打字或语音下指令：本地优先执行，复杂任务走副屏后台，通话只走主屏，支付须主屏确认。",
-                "Type or speak a command: local first, complex work on the background screen, calls on the main screen, payment confirmed by you.",
-            ),
-            fontSize = 15.sp, lineHeight = 22.sp,
-        )
-        PrimaryButton(
-            onClick = { ctx.startActivity(android.content.Intent(ctx, com.jj.musechat.ChatActivity::class.java)) },
-            modifier = Modifier.fillMaxWidth(),
-            color = MiuixTheme.colorScheme.primary,
-        ) { Text(com.kilon.agentvscreen.trPair("打开指令输入", "Open command input"), color = MiuixTheme.colorScheme.onPrimary) }
-        PrimaryButton(
-            onClick = { ctx.startActivity(android.content.Intent(ctx, com.jj.musechat.ChatSettingsActivity::class.java)) },
-            modifier = Modifier.fillMaxWidth(),
-        ) { Text(com.kilon.agentvscreen.trPair("指令设置与数据导入", "Command settings and import")) }
     }
 }
